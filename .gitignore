@@ -1,0 +1,28 @@
+# Node
+node_modules/
+
+# Rust / Anchor
+target/
+.anchor/
+test-ledger/
+**/*.rs.bk
+
+# Reports
+*.sarif
+warden-report.*
+
+.DS_Store
+
+# Client build output (built with: npm run build --workspace client)
+client/dist/
+
+# warden-ast build output and evaluation cache
+backend/ast/target/
+backend/eval/.cache/
+
+# Dashboard copied into the npm package at prepack
+backend/dashboard/
+
+# Local secrets (Neon connection strings). Anchored so test fixtures named .env stay tracked.
+/.env
+/.env.local

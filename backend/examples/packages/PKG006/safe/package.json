@@ -1,0 +1,9 @@
+{
+  "name": "dapp",
+  "dependencies": {
+    "bs58": "^6.0.0",
+    "tweetnacl": "1.0.3",
+    "my-sdk": "github:someone/my-sdk#3f2a1c9b8e7d6f5a4b3c2d1e0f9a8b7c6d5e4f3a",
+    "shared": "workspace:*"
+  }
+}

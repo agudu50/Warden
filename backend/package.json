@@ -1,0 +1,53 @@
+{
+  "name": "solana-warden",
+  "version": "0.1.0",
+  "description": "Security gate for Solana: scans Anchor/native programs, dependencies, client code and deployed programs; blocks unsafe deploys and pushes; SARIF for GitHub code scanning.",
+  "type": "module",
+  "bin": {
+    "warden": "bin/warden.js"
+  },
+  "main": "src/scanner.js",
+  "exports": {
+    ".": "./src/scanner.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "dashboard/",
+    "db/",
+    "ast/Cargo.toml",
+    "ast/Cargo.lock",
+    "ast/src/",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node bin/warden.js",
+    "build:ast": "cargo build --release --manifest-path ast/Cargo.toml",
+    "eval": "node eval/eval.js",
+    "prepack": "node scripts/prepack.js",
+    "docs": "node scripts/gen-docs.js",
+    "docs:check": "node scripts/gen-docs.js --check"
+  },
+  "keywords": [
+    "solana",
+    "anchor",
+    "security",
+    "static-analysis",
+    "sarif",
+    "supply-chain",
+    "solana-security",
+    "security-gate",
+    "github-action",
+    "pre-push",
+    "osv"
+  ],
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
+    "pg": "^8.23.1"
+  }
+}

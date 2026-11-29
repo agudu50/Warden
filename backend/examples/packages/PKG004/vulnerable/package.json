@@ -1,0 +1,7 @@
+{
+  "name": "dapp",
+  "dependencies": {
+    "@project-serum/anchor": "^0.26.0",
+    "@project-serum/serum": "^0.13.65"
+  }
+}

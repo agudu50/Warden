@@ -1,0 +1,6 @@
+{
+  "name": "dapp",
+  "dependencies": {
+    "@coral-xyz/anchor": "^0.30.1"
+  }
+}

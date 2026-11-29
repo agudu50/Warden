@@ -1,0 +1,107 @@
+name: Warden security gate
+description: Block pull requests with Solana security findings, annotate the diff, and upload SARIF to GitHub code scanning.
+author: Warden
+branding:
+  icon: shield
+  color: purple
+
+inputs:
+  path:
+    description: Directory to check, relative to the repository root.
+    default: "."
+  fail-on:
+    description: Lowest severity that fails the check (critical, high, medium, low, info, none). Empty uses warden.config.json (default high).
+    default: ""
+  online:
+    description: Query OSV.dev for known advisories (sends only package names and versions).
+    default: "false"
+  engine:
+    description: Rust parser - auto (syn AST when built, else heuristic), ast, or regex.
+    default: auto
+  build-ast:
+    description: Build the syn-based warden-ast helper (Rust is preinstalled on GitHub-hosted runners).
+    default: "true"
+  upload-sarif:
+    description: Upload SARIF to code scanning (needs security-events write; GitHub Advanced Security on private repositories).
+    default: "true"
+  sarif-file:
+    description: Where to write the SARIF file.
+    default: warden.sarif
+  json-file:
+    description: Where to write the full JSON gate result.
+    default: warden-report.json
+  category:
+    description: Code scanning category, to keep several Warden runs apart.
+    default: warden
+
+outputs:
+  verdict:
+    description: PASS or BLOCKED.
+    value: ${{ steps.check.outputs.verdict }}
+  blocking:
+    description: Number of findings at or above fail-on.
+    value: ${{ steps.check.outputs.blocking }}
+  exit-code:
+    description: 0 PASS, 1 BLOCKED, 2 error.
+    value: ${{ steps.check.outputs.exit-code }}
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Node.js
+      uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      with:
+        node-version: "22"
+
+    - name: Build warden-ast
+      if: inputs.build-ast == 'true'
+      shell: bash
+      # Falls back to the heuristic parser if the build fails (engine: auto).
+      continue-on-error: true
+      run: cargo build --release --locked --quiet --manifest-path "$GITHUB_ACTION_PATH/backend/ast/Cargo.toml"
+
+    - name: Run Warden
+      id: check
+      shell: bash
+      # Inputs go through env, never interpolated into the script (no script injection).
+      env:
+        WARDEN_PATH: ${{ inputs.path }}
+        WARDEN_FAIL_ON: ${{ inputs.fail-on }}
+        WARDEN_ONLINE: ${{ inputs.online }}
+        WARDEN_ENGINE: ${{ inputs.engine }}
+        WARDEN_SARIF: ${{ inputs.sarif-file }}
+        WARDEN_JSON: ${{ inputs.json-file }}
+      run: |
+        set +e
+        args=(check "$WARDEN_PATH" --gate ci --engine "$WARDEN_ENGINE" --no-color
+              --sarif "$WARDEN_SARIF" --json "$WARDEN_JSON"
+              --summary "$GITHUB_STEP_SUMMARY" --annotations)
+        if [ -n "$WARDEN_FAIL_ON" ]; then args+=(--fail-on "$WARDEN_FAIL_ON"); fi
+        if [ "$WARDEN_ONLINE" = "true" ]; then args+=(--online); else args+=(--no-online); fi
+        node "$GITHUB_ACTION_PATH/backend/bin/warden.js" "${args[@]}"
+        code=$?
+        echo "exit-code=$code" >> "$GITHUB_OUTPUT"
+        if [ -f "$WARDEN_JSON" ]; then
+          node -e 'const g=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));console.log(`verdict=${g.verdict}\nblocking=${g.blocking}`)' "$WARDEN_JSON" >> "$GITHUB_OUTPUT"
+        fi
+        exit 0
+
+    - name: Upload SARIF to code scanning
+      if: always() && inputs.upload-sarif == 'true' && hashFiles(inputs.sarif-file) != ''
+      # Private repositories without GitHub Advanced Security can't upload; the gate still runs.
+      continue-on-error: true
+      uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+      with:
+        sarif_file: ${{ inputs.sarif-file }}
+        category: ${{ inputs.category }}
+
+    - name: Enforce the gate
+      shell: bash
+      env:
+        CODE: ${{ steps.check.outputs.exit-code }}
+        BLOCKING: ${{ steps.check.outputs.blocking }}
+      run: |
+        if [ "$CODE" = "0" ]; then echo "Warden: PASS"; exit 0; fi
+        if [ "$CODE" = "1" ]; then echo "::error title=Warden BLOCKED::$BLOCKING finding(s) at or above the fail-on severity. See the job summary and annotations."; exit 1; fi
+        echo "::error title=Warden error::The Warden check could not run (exit $CODE)."
+        exit 2

@@ -1,0 +1,20 @@
+{
+  "name": "warden-monorepo",
+  "private": true,
+  "description": "Warden: Solana security tooling. Warden scanner (backend), dashboard (client) and on-chain scan attestations (smart-contract).",
+  "workspaces": [
+    "backend",
+    "client"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "npm test --workspace backend",
+    "scan": "node backend/bin/warden.js scan",
+    "contract:test": "node smart-contract/scripts/ship.mjs test",
+    "contract:build": "node smart-contract/scripts/ship.mjs build",
+    "contract:deploy": "node smart-contract/scripts/ship.mjs deploy --cluster devnet",
+    "contract:upgrade": "node smart-contract/scripts/ship.mjs upgrade --cluster devnet"
+  }
+}

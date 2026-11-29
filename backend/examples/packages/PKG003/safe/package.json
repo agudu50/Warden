@@ -1,0 +1,10 @@
+{
+  "name": "dapp",
+  "dependencies": {
+    "@solana/web3.js": "^1.98.0",
+    "@solana/spl-token": "^0.4.9",
+    "@solana/wallet-adapter-react": "^0.15.35",
+    "@coral-xyz/anchor": "^0.30.1",
+    "react": "^18.3.1"
+  }
+}

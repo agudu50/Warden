@@ -1,0 +1,36 @@
+# Warden's own security gate: runs on every pull request and on pushes to main.
+# Make the "Warden security gate" check required to block merges (docs/github-ci.md).
+name: Warden security gate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  security-events: write # SARIF upload to code scanning
+
+jobs:
+  warden:
+    name: Warden security gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Warden
+        id: warden
+        uses: ./ # in other repositories: <owner>/warden@<commit-sha>
+        with:
+          path: .
+          fail-on: high
+
+      - name: Keep the audit report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: warden-report
+          path: |
+            warden-report.json
+            warden.sarif
+          if-no-files-found: ignore

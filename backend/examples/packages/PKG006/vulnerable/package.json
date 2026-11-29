@@ -1,0 +1,9 @@
+{
+  "name": "dapp",
+  "dependencies": {
+    "bs58": "*",
+    "tweetnacl": "latest",
+    "my-sdk": "github:someone/my-sdk",
+    "tarball-dep": "https://example.invalid/pkg-1.0.0.tgz"
+  }
+}

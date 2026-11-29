@@ -1,0 +1,32 @@
+# Version updates for Warden's real dependencies.
+#
+# backend/examples/ holds intentionally vulnerable fixture manifests (e.g. a lockfile
+# with the compromised @solana/web3.js 1.95.6). exclude-paths keeps them out of update
+# PRs, but GitHub has no setting to exclude paths from Dependabot *alerts*: dismiss
+# alerts for backend/examples/** with the reason "used in tests".
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    exclude-paths:
+      - "backend/examples/**"
+    groups:
+      dashboard:
+        patterns: ["react", "react-dom", "vite", "@vitejs/*"]
+
+  - package-ecosystem: cargo
+    directory: /backend/ast
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: cargo
+    directory: /smart-contract
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

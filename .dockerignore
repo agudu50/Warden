@@ -1,0 +1,11 @@
+**/node_modules
+**/target
+**/.git
+client/dist
+backend/dashboard
+backend/eval/.cache
+.warden
+*.sarif
+warden-report*.json
+.env
+.env.local

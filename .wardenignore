@@ -1,0 +1,7 @@
+# Warden's own repository.
+# backend/examples/ holds the intentionally vulnerable rule fixtures; every
+# rule must fire on them, so they are excluded from the repository's gate.
+backend/examples/
+
+# Public repositories cloned by the accuracy evaluation (npm run eval --workspace backend).
+backend/eval/.cache/

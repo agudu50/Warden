@@ -1,0 +1,19 @@
+[package]
+name = "warden-ast"
+version = "0.1.0"
+edition = "2021"
+description = "Parses Rust sources with syn and prints the structure Warden's rules need as JSON"
+publish = false
+
+# Standalone workspace: not part of any program workspace in the repo.
+[workspace]
+
+[dependencies]
+syn = { version = "2", features = ["full", "visit"] }
+proc-macro2 = { version = "1", features = ["span-locations"] }
+quote = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+overflow-checks = true

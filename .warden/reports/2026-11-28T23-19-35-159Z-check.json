@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "tool": {
+    "name": "Warden",
+    "version": "0.1.0"
+  },
+  "gate": "check",
+  "verdict": "PASS",
+  "timestamp": "2026-11-28T23:19:35.159Z",
+  "target": "C:\\All Projects\\Warden",
+  "failOn": "high",
+  "online": false,
+  "config": "C:\\All Projects\\Warden\\warden.config.json",
+  "ignoreFile": "C:\\All Projects\\Warden\\.wardenignore",
+  "git": {
+    "commit": "3bdd4819283b0479aaf31064ec6feafd2bbb6f5f",
+    "branch": "branch-agudu50",
+    "dirty": true
+  },
+  "filesScanned": 82,
+  "engine": {
+    "ast": 2,
+    "regex": 0,
+    "parseErrors": []
+  },
+  "summary": {
+    "total": 0,
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 0,
+    "info": 0
+  },
+  "blocking": 0,
+  "findings": [],
+  "suppressed": [],
+  "programs": [],
+  "skipped": [],
+  "warnings": [],
+  "ai": null,
+  "explanation": null,
+  "deploy": null,
+  "reportPath": "C:\\All Projects\\Warden\\.warden\\reports\\2026-11-28T23-19-35-159Z-check.json"
+}

@@ -1,0 +1,8 @@
+{
+  "name": "dapp",
+  "scripts": {
+    "postinstall": "node scripts/setup.js",
+    "build": "tsc",
+    "fetch-idl": "curl -s https://example.invalid/idl.json -o idl.json"
+  }
+}

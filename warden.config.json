@@ -1,0 +1,10 @@
+{
+  "failOn": "high",
+  "online": false,
+  "network": "devnet",
+  "programs": [],
+  "ignore": { "rules": [], "paths": [] },
+  "reports": { "enabled": true, "dir": ".warden/reports", "keep": 100 },
+  "database": { "enabled": true },
+  "ai": { "enabled": false, "provider": "anthropic", "model": "claude-opus-5-5" }
+}

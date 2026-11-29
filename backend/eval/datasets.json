@@ -1,0 +1,78 @@
+{
+  "$comment": "Evaluation datasets for `npm run eval --workspace backend`. Commits are pinned so results are reproducible.",
+  "labeled": {
+    "fixtures": {
+      "description": "Warden's own fixtures: vulnerable*.rs must trigger their rule; safe*.rs must trigger nothing.",
+      "local": "examples/rust"
+    },
+    "sealevel-attacks": {
+      "description": "coral-xyz/sealevel-attacks: each lesson has insecure / secure / recommended variants. Mapped rules must fire on insecure and stay silent on secure and recommended.",
+      "repo": "https://github.com/coral-xyz/sealevel-attacks.git",
+      "commit": "24555d044802db4022112a94d6d70e74291a4b6d",
+      "root": "programs",
+      "variants": {
+        "positive": [
+          "insecure"
+        ],
+        "negative": [
+          "secure",
+          "recommended"
+        ]
+      },
+      "lessons": {
+        "0-signer-authorization": [
+          "SOL001"
+        ],
+        "1-account-data-matching": [],
+        "2-owner-checks": [
+          "SOL003"
+        ],
+        "3-type-cosplay": [
+          "SOL020"
+        ],
+        "4-initialization": [
+          "SOL022"
+        ],
+        "5-arbitrary-cpi": [
+          "SOL004",
+          "SOL005"
+        ],
+        "6-duplicate-mutable-accounts": [
+          "SOL009"
+        ],
+        "7-bump-seed-canonicalization": [
+          "SOL013"
+        ],
+        "8-pda-sharing": [
+          "SOL021"
+        ],
+        "9-closing-accounts": [
+          "SOL012"
+        ],
+        "10-sysvar-address-checking": [
+          "SOL006"
+        ]
+      },
+      "uncovered": {
+        "1-account-data-matching": "account data (token owner) not matched to the signer; no Warden rule models data-field matching"
+      }
+    }
+  },
+  "unlabeled": {
+    "program-examples": {
+      "description": "solana-developers/program-examples: well-maintained example programs (Anchor, native). Findings need manual review.",
+      "repo": "https://github.com/solana-developers/program-examples.git",
+      "commit": "f766367013b1906cb897cdfa90d0b8332db39ae8",
+      "root": "."
+    },
+    "anchor": {
+      "description": "coral-xyz/anchor examples and tests. Findings need manual review.",
+      "repo": "https://github.com/coral-xyz/anchor.git",
+      "commit": "0856c92120da353094266f6567a18c7c433e3ae1",
+      "roots": [
+        "examples",
+        "tests"
+      ]
+    }
+  }
+}
